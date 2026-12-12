@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Megabot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- The bot drawing, defined ONCE here and reused with <use> below. -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="whiteGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#cfd4dc" />
+      </linearGradient>
+    </defs>
+    <symbol id="bot" viewBox="0 0 200 220">
+      <!-- arms -->
+      <ellipse cx="42" cy="160" rx="16" ry="38" transform="rotate(12 42 160)" fill="url(#whiteGrad)" />
+      <ellipse cx="158" cy="160" rx="16" ry="38" transform="rotate(-12 158 160)" fill="url(#whiteGrad)" />
+      <!-- body -->
+      <ellipse cx="100" cy="165" rx="50" ry="50" fill="url(#whiteGrad)" />
+      <path d="M62 172 H92 L98 180 H138" stroke="#b5bbc6" stroke-width="2" fill="none" />
+      <!-- head -->
+      <rect x="22" y="58" width="16" height="36" rx="8" fill="#d6dae1" />
+      <rect x="162" y="58" width="16" height="36" rx="8" fill="#d6dae1" />
+      <rect x="32" y="22" width="136" height="104" rx="42" fill="url(#whiteGrad)" />
+      <!-- screen -->
+      <rect x="46" y="36" width="108" height="76" rx="30" fill="#0f1b2d" />
+      <!-- eyes -->
+      <path class="eye" d="M68 78 Q78 60 88 78 Z" fill="#35d0ff" />
+      <path class="eye" d="M112 78 Q122 60 132 78 Z" fill="#35d0ff" />
+      <!-- smile -->
+      <path d="M92 90 Q100 100 108 90 Z" fill="#35d0ff" />
+    </symbol>
+  </svg>
+
+
+  <!-- ================= WELCOME PAGE ================= -->
+  <section id="welcomePage" class="welcome">
+    <div class="glow"></div>
+
+    <span class="pill">✦ YOUR PERSONAL AI COMPANION</span>
+
+    <!-- The 3D robot is drawn into this box by bot3d.js.
+         The SVG inside is the fallback for computers without 3D support. -->
+    <div id="welcomeBot" class="bot-wrap bot-stage big-stage">
+      <svg class="bot big floating"><use href="#bot" /></svg>
+      <div class="shadow"></div>
+    </div>
+
+    <h1>Hello, I'm <span class="orange">Megabot.</span></h1>
+    <p class="subtitle">
+      Your curious little AI companion. Ask questions, explore ideas,<br />
+      and discover something new every day.
+    </p>
+
+    <button id="getStartedBtn" class="btn-orange big-btn">Get Started &nbsp;→</button>
+
+    <p class="powered">Powered by Gemini AI &nbsp;•&nbsp; Wikipedia Search</p>
+  </section>
+
+
+  <!-- ================= CHAT PAGE ================= -->
+  <section id="chatPage" class="chat-page hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-head">
+          <div class="sidebar-logo">Mega<span class="orange">Bot</span></div>
+          <!-- close button (only visible on phones) -->
+          <button id="closeSidebarBtn" class="close-sidebar" type="button">✕</button>
+        </div>
+        <button id="newChatBtn" class="btn-outline">+ New Chat</button>
+        <p class="sidebar-title">CONVERSATION HISTORY</p>
+      </div>
+
+      <ul id="historyList" class="history-list"></ul>
+
+      <div class="sidebar-bottom">
+        <!-- Click it, or drag PDF files onto it -->
+        <button id="uploadBtn" class="upload-btn" type="button">
+          <span class="upload-icon">⬆</span>
+          <span class="upload-text">
+            <strong id="uploadLabel">Upload Documents</strong>
+            <small id="uploadHint">PDF files • click or drag here</small>
+          </span>
+        </button>
+        <input type="file" id="fileInput" accept=".pdf" multiple hidden />
+      </div>
+    </aside>
+
+    <!-- dark layer behind the sidebar on phones; tap it to close -->
+    <div id="backdrop" class="backdrop"></div>
+
+    <!-- Main chat area -->
+    <main class="main">
+      <header class="chat-header">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div class="logo-box">
+          <svg class="bot tiny floating-small"><use href="#bot" /></svg>
+        </div>
+        <div class="header-title">
+          <h2>Megabot</h2>
+          <small>Your AI companion</small>
+        </div>
+        <div class="online"><span class="online-dot"></span>Online</div>
+      </header>
+
+      <div id="messages" class="messages">
+        <!-- shown only when the chat is empty -->
+        <div id="emptyState" class="empty-state">
+          <div id="emptyStateBot" class="bot-stage medium-stage">
+            <svg class="bot medium floating"><use href="#bot" /></svg>
+          </div>
+          <h3>What can I help you with?</h3>
+          <p>Ask me anything. I'll do my best to find the right answer.</p>
+
+          <div class="chips">
+            <button class="chip" type="button">What is Artificial Intelligence?</button>
+            <button class="chip" type="button">Explain Machine Learning</button>
+            <button class="chip" type="button">Summarize my documents</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <form id="chatForm" class="input-box">
+          <textarea
+            id="questionInput"
+            rows="1"
+            placeholder="Message Megabot..."
+          ></textarea>
+
+          <div class="input-row">
+            <button type="button" id="webSearchBtn" class="wiki-toggle">
+              <span class="wiki-dot"></span>
+              Wikipedia Search
+              <span id="wikiBadge" class="badge">OFF</span>
+            </button>
+
+            <button type="submit" id="sendBtn" class="send-btn">➤</button>
+          </div>
+        </form>
+        <p class="disclaimer">Megabot can make mistakes. Always verify important information.</p>
+      </div>
+    </main>
+
+  </section>
+
+  <!-- Markdown formatting + safety cleaning for bot answers (stored locally) -->
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Three.js is stored locally in vendor/ so the page works offline. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/"
+      }
+    }
+  </script>
+  <script type="module">
+    import { mountBot3D } from "./bot3d.js";
+
+    // script.js uses these to make the robots jump and pop in.
+    window.megabot3D = {
+      welcome: mountBot3D(document.getElementById("welcomeBot")),
+      emptyState: mountBot3D(document.getElementById("emptyStateBot"), { sparkleCount: 70 }),
+    };
+  </script>
+</body>
+</html>

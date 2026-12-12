@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+requests
+pypdf
+faiss-cpu
+langchain-core
+langchain-community
+langchain-huggingface
+langchain-google-genai
+langchain-text-splitters
+langgraph
+sentence-transformers

@@ -1,0 +1,15 @@
+# Secrets: never upload API keys
+.env
+*.env
+env*.example
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.streamlit_uploads/
+
+# Course PDFs and the search index built from them (users upload their own)
+backend/docs/
+backend/faiss_index/
